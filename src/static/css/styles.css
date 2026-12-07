@@ -44,3 +44,8 @@ button:focus {
 .bandeau { text-align: center; margin-bottom: 20px; }
 .bandeau.essai { background-color: #ffc107; padding: 8px; border-radius: 5px; font-weight: bold; }
 .bandeau.production { color: #999; font-size: 0.8em; }
+
+/* nouveau design */
+body { background-color: #e8eef3; }
+.item { border-left: 4px solid #17a2b8; }
+.name { color: #fff; font-weight: bold; }
