@@ -1,45 +1,20 @@
-# I324 – S6 – Déployer
+# I324 – S6 – Environnements
 
-Votre GitLab va construire l'application et l'installer sur un serveur, sans que personne ne touche au serveur.
+Aujourd'hui, chaque version est d'abord essayée en **acceptation**. La **production** ne reçoit que des versions numérotées, quand quelqu'un le décide. Et si une version casse, on revient en arrière.
 
-Les missions arrivent **une par une** dans un ticket de votre projet GitLab. Avancez à votre rythme, dans l'ordre.
+Les missions arrivent une par une dans le ticket **Missions** de votre projet GitLab, comme jeudi. S'il vous reste des missions de jeudi, le ticket les donne d'abord.
 
-Avant de commencer : votre GitLab, votre runner et votre projet `todo` de la S5 fonctionnent (« TOUT EST EN ORDRE »).
+## Pour commencer
 
-## Mission 1 : le ticket des missions
-
-1. Démarrez la VM gitlab, attendez 3 minutes, puis démarrez la VM runner.
-2. Dans le terminal de VS Code, dans le dossier `todo`, récupérez le code du jour :
+1. Démarrez la VM gitlab, attendez 3 minutes, puis démarrez la VM runner et la VM serveur.
+2. Dans le terminal de VS Code, dans le dossier `todo`, récupérez le code du jour et poussez-le :
    ```
-   git pull --no-rebase --no-edit https://github.com/PG56YAC/I324_S6_Deployer.git main
-   ```
-3. Dans GitLab, projet `todo` : **Settings › Access tokens › Add new token**.
-   - Token name : `missions`
-   - Role : **Reporter**
-   - Scopes : **api**
-
-   Cliquez sur **Create project access token**, puis copiez le jeton (`glpat-…`) : il ne sera plus affiché.
-4. **Settings › CI/CD › Variables › Add variable** :
-   - Key : `MISSIONS_JETON`
-   - Value : le jeton copié
-   - Visibility : **Masked**
-   - Protect variable : décoché
-
-> **À savoir**
-> - Un **jeton** (token) permet à un programme d'agir sur GitLab à votre place, avec des droits limités. Ici, le pipeline s'en sert pour écrire dans le ticket des missions.
-> - **Masked** : la valeur n'apparaît jamais dans les journaux des jobs.
-
-5. Ouvrez `.gitlab-ci.yml`. Sous `include`, la ligne `- local: ci/missions.yml` doit être présente : ajoutez-la si elle manque.
-6. Poussez :
-   ```
-   git add .
-   git commit -m "ci: active les missions"
+   git pull --no-rebase --no-edit https://github.com/PG56YAC/I324_S6_Environnements.git main
    git push gitlab main
    ```
-   Si `git commit` répond « nothing to commit », poussez simplement : le `git pull` a déjà créé un commit.
-7. À la fin du pipeline, ouvrez **Plan › Issues** : le ticket **Missions** donne la mission 2.
+3. À la fin du pipeline, ouvrez **Plan › Issues › Missions** : les missions de vendredi sont là.
 
-Les questions des missions se répondent dans [`reponses.md`](reponses.md), sur la ligne indiquée (`q1`, `q2`…). Le pipeline les corrige à chaque push.
+Les questions se répondent dans `reponses.md`, sur la ligne indiquée (`q6`, `q7`…).
 
 ## Problèmes fréquents
 
